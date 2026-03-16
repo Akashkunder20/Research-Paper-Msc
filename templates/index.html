@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Next-Day Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Stock Next-Day Price Predictor</h1>
+        <p class="subtitle">
+            Predict the next trading day close price using NSE stock data
+        </p>
+        <div class="brand-top-left">
+    <img src="{{ url_for('static', filename='Glowing crystalline _A_ in blue light.png') }}"
+         alt="Avatar A Logo"
+         class="logo-top-left">
+
+    <span class="brand-name">ASHBORN</span>
+</div>
+
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+    
+    <div class="file-wrapper">
+        <input type="file" name="file" accept=".csv" required>
+    </div>
+    
+
+    <button type="submit">Predict</button>
+
+</form>
+
+
+            {% if preview %}
+    <div class="card">
+        <h2>Dataset Preview</h2>
+        <div style="overflow-x:auto;">
+            {{ preview | safe }}
+        </div>
+    </div>
+    {% endif %}
+
+
+        {% if result %}
+        <div class="card">
+            <h2>Prediction Result</h2>
+
+            <div class="grid">
+                <div>
+                    <span>Last Trading Date</span>
+                    <p>{{ result.last_date }}</p>
+                </div>
+
+                <div>
+                    <span>Last Close Price</span>
+                    <p>₹ {{ result.last_close }}</p>
+                </div>
+
+                <div>
+                    <span>Predicted Return</span>
+                    <p>{{ result.predicted_return }} %</p>
+                </div>
+            </div>
+            
+
+            <div class="highlight">
+                <span>Predicted Next-Day Close</span>
+                <h1>₹ {{ result.predicted_close }}</h1>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+   
+
+    <footer class="disclaimer">
+    <p>
+        ⚠️ <strong>Disclaimer:</strong>
+        Educational purpose only. Predictions are based on historical data and do not guarantee future performance.
+    </p>
+</footer>
+ <div class="snow-container"></div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='javascript.js') }}"></script>
+    
+</body>
+</html>
