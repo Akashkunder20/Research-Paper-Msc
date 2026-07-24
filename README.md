@@ -78,3 +78,8 @@ The project includes a **comparative analysis** of these models using multiple p
 - Building **hybrid models** combining historical data with external signals.  
 - Improving **real-time deployment** with cloud-based APIs.  
 - Extending to **long-term forecasting** beyond next-day predictions.
+
+---
+## 🌐 Live Demo
+Try the deployed Flask web app here: [Stock Prediction App](https://stockapp2026.onrender.com)
+
